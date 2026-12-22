@@ -990,9 +990,10 @@ $('#book').addEventListener('submit',e=>{
  lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.camera.near=6;lamp.shadow.camera.far=24;lamp.shadow.radius=6;lamp.shadow.bias=-.0008;sc.add(lamp,lamp.target);
  sc.add(new T.AmbientLight(0xfff0cf,.2));
 
- /* it always turns, clockwise, about 20 seconds a round. A drag moves it directly, a flick speeds it up and picks the direction */
- const SPIN=reduce?0:.32;
- let a=reduce?.12:.75,v=reduce?0:-1.5,way=-1,drag=false,at=0,lt=0,raf=0,last=0,cx=0,cy=0,rad=0,seen=true,late=0,ratio=Math.min(devicePixelRatio,2);
+ /* it always turns, slowly and clockwise. A drag moves it directly, a flick speeds it up and picks the direction.
+    To change the pace, edit SPIN: smaller is slower, .14 is about 45 seconds a round */
+ const SPIN=reduce?0:.14;
+ let a=reduce?.12:.3,v=-SPIN,way=-1,drag=false,at=0,lt=0,raf=0,last=0,cx=0,cy=0,rad=0,seen=true,late=0,ratio=Math.min(devicePixelRatio,2);
  const paint=()=>{disc.rotation.z=a;r.render(sc,cam)};
  const size=()=>{
   const w=box.clientWidth,h=box.clientHeight,wide=innerWidth>760;if(!w||!h)return;
@@ -1020,7 +1021,7 @@ $('#book').addEventListener('submit',e=>{
  cv.addEventListener('pointermove',e=>{
   if(!drag){cv.style.cursor=over(e)?'grab':'';return}
   const[x,y]=from(e),n=Math.atan2(y,x);let by=n-at;by-=Math.round(by/Math.PI/2)*Math.PI*2;
-  const s=Math.max(.008,(e.timeStamp-lt)/1000);a-=by;v=Math.max(-9,Math.min(9,v*.5-by/s*.5));at=n;lt=e.timeStamp;
+  const s=Math.max(.008,(e.timeStamp-lt)/1000);a-=by;v=Math.max(-2.5,Math.min(2.5,v*.5-by/s*.5));at=n;lt=e.timeStamp;
  });
  const up=e=>{
   if(!drag)return;
