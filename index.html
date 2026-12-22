@@ -273,9 +273,14 @@ input[type=range]:focus-visible{box-shadow:none;outline:2px solid var(--gold);ou
 .where .now{margin-top:10px}
 .where .note{margin-top:4px}
 .pass{position:relative}
-/* the real building stands on the ticket. Its lights are on while the gym is open */
-.tower{position:absolute;right:152px;bottom:100%;width:min(420px,30vw);height:auto;filter:brightness(.4) saturate(.4);transition:filter .6s var(--ease)}
-.tower.lit{filter:none}
+/* the real building stands on the ticket, windows and sign glowing. The second picture is only the light around it, it breathes slowly */
+.tower{position:absolute;right:152px;bottom:100%;width:min(420px,30vw)}
+.tower img{width:100%;height:auto}
+.tower .glow{position:absolute;left:-22%;bottom:0;width:144%;max-width:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .tower .glow{animation:glow 4s ease-in-out infinite alternate}
+ @keyframes glow{from{opacity:.62}}
+}
 .ticket{--cut:120px;display:grid;grid-template-columns:minmax(0,1fr) var(--cut);border-radius:16px;
  -webkit-mask:radial-gradient(circle 14px at calc(100% - var(--cut)) 0,transparent 13px,#000 14px),radial-gradient(circle 14px at calc(100% - var(--cut)) 100%,transparent 13px,#000 14px);-webkit-mask-composite:source-in;
  mask:radial-gradient(circle 14px at calc(100% - var(--cut)) 0,transparent 13px,#000 14px),radial-gradient(circle 14px at calc(100% - var(--cut)) 100%,transparent 13px,#000 14px);mask-composite:intersect}
@@ -327,7 +332,7 @@ footer a:hover{color:var(--text)}
  .desk{grid-template-columns:minmax(0,1fr)}
  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
  .vis{grid-template-columns:minmax(0,1fr);gap:64px}
- .tower{position:static;width:min(448px,86%);margin-left:24px}
+ .tower{position:relative;right:auto;bottom:auto;width:min(448px,82%);margin-left:10px}
  .cols span{padding-left:12px}
  .cell{padding-inline:12px}
  .close .wrap{grid-template-columns:minmax(0,1fr) 200px;gap:32px}
@@ -670,7 +675,10 @@ footer a:hover{color:var(--text)}
     <div><dt>Reviews</dt><dd><a class="link" href="https://maps.app.goo.gl/WJwdQtp3mwnAosBg6" target="_blank" rel="noopener">4.8 on Google from 64 reviews</a></dd></div>
    </dl>
    <div class="pass">
-   <img class="tower" id="tower" src="assets/gym-outside.webp" width="900" height="693" loading="lazy" alt="S Tower at night, two floors of the gym behind black fins and the glowing lion sign">
+   <div class="tower" id="tower">
+    <img src="assets/gym-outside.webp" width="1100" height="847" loading="lazy" alt="S Tower at night, two gym floors glowing gold behind black fins, with the lit Alpha Fitness lion sign">
+    <img class="glow" src="assets/gym-outside-glow.webp" width="440" height="296" loading="lazy" alt="">
+   </div>
    <div class="ticket wall">
     <form id="book" novalidate>
      <h3>Book a visit</h3>
@@ -758,7 +766,7 @@ const status=()=>{
  if(day!=='Sun')for(const[a,b]of HOURS){if(m<a)return[false,'Closed now, opens at '+clock(a)];if(m<b)return[true,'Open now, until '+clock(b)]}
  return[false,`Closed now, opens ${day==='Sat'?'on Monday':'tomorrow'} at ${clock(HOURS[0][0])}`];
 };
-const drawStatus=()=>{const[open,t]=status();$$('[data-open]').forEach(e=>{e.firstElementChild.classList.toggle('on',open);let n=e.lastChild;if(n===e.firstElementChild)n=e.appendChild(new Text());if(n.data!==t)n.data=t});$('#tower').classList.toggle('lit',open)};
+const drawStatus=()=>{const[open,t]=status();$$('[data-open]').forEach(e=>{e.firstElementChild.classList.toggle('on',open);let n=e.lastChild;if(n===e.firstElementChild)n=e.appendChild(new Text());if(n.data!==t)n.data=t})};
 drawStatus();setInterval(drawStatus,30000);
 
 /* programs */
