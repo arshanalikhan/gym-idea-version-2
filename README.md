@@ -1,6 +1,6 @@
 # Alpha Fitness, idea two
 
-A one-page website for Alpha Fitness by Harsh Tomar, Pilibhit. A gold wall with black lettering, a 3D weight plate you can spin, photos of the gym and its team, and member results and reviews.
+A one-page website for Alpha Fitness by Harsh Tomar, Pilibhit. A gold wall with black lettering, a 3D weight plate that keeps turning, photos of the gym and its team, and member results and reviews.
 
 One plain HTML file with three.js and Google Fonts from a CDN. Open `index.html` in a browser, or turn on GitHub Pages (main branch, root folder).
 
