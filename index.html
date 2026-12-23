@@ -298,6 +298,10 @@ input[type=range]:focus-visible{box-shadow:none;outline:2px solid var(--gold);ou
 .cell[aria-checked=true]:focus-visible{outline-color:var(--ink)}
 .cell.wide{grid-column:span 2}
 .cell.wide small{display:block}
+/* the plan the gym recommends: between two gold lines, its label hanging from the upper one */
+.tier.rec{position:relative;border-color:var(--gold);box-shadow:0 -1px var(--gold)}
+.tier.rec .what{padding-top:52px}
+.tier .rec-tag{position:absolute;top:0;left:0;margin:0;padding:4px 12px;border-radius:0 0 8px 8px;background:var(--gold);color:var(--ink);font-size:16px;line-height:24px;font-weight:500}
 .under{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px}
 .total b{display:block;font-weight:600;font-stretch:75%;font-size:36px;line-height:40px}
 .total span{color:var(--text2)}
@@ -422,6 +426,9 @@ footer a:hover{color:var(--text)}
  .cols{display:none}
  .tier{grid-template-columns:repeat(4,minmax(0,1fr));margin-inline:-20px;padding:20px 12px 12px}
  .tier .what{grid-column:1/-1;padding:0 8px 8px}
+ .tier.rec{padding-top:48px}
+ .tier.rec .what{padding-top:0}
+ .tier .rec-tag{left:20px}
  .cell{min-height:64px;padding:8px;border-radius:8px;font-size:clamp(23px,6.9vw,28px);line-height:32px}
  .cell small{display:block;font-size:15px;line-height:20px}
  .extras{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:48px}
@@ -967,7 +974,7 @@ const board=$('#board'),lines=[...Object.keys(PLANS),COACH];
 const cell=(p,l,t,n)=>`<button type="button" class="cell${p===COACH?' wide':''}" role="radio" data-p="${p}" data-l="${l}" aria-label="${p}, ${t}, ${rupees(n)}"><small>${t}</small>${rupees(n)}</button>`;
 board.innerHTML=`<div class="cols" aria-hidden="true"><span></span>${LENGTHS.map((t,i)=>`<span>${t}${offerOn&&OFFER.off[i]?`<em>${OFFER.off[i]}% off</em>`:''}</span>`).join('')}</div>`
  +Object.entries(PLANS).map(([p,o])=>`<div class="tier"><div class="what"><h3>${p}</h3><p>${o.has}</p></div>${o.cost.map((n,i)=>cell(p,i,LENGTHS[i],n)).join('')}</div>`).join('')
- +`<div class="tier"><div class="what"><h3>${COACH}</h3><p>One to one, with your own diet plan</p></div>${COACHING.map(([t,n],i)=>cell(COACH,i,t,n)).join('')}</div>`;
+ +`<div class="tier rec"><div class="what"><p class="rec-tag">Recommended</p><h3>${COACH}</h3><p>One to one, with your own diet plan</p></div>${COACHING.map(([t,n],i)=>cell(COACH,i,t,n)).join('')}</div>`;
 let picked;
 const setPlan=(p,l,focus)=>{
  picked=[p,l];const q=quote(p,l);
