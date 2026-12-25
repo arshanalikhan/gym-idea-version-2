@@ -52,8 +52,9 @@
 .ask-plate #ask-title{font-weight:600;font-stretch:75%;font-size:32px}
 #ask-title span,.ask-now{display:block;font-weight:400;font-stretch:100%;font-size:14px;line-height:20px}
 .ask-hex #ask-title span{color:var(--ask-soft)}
-.ask-now{display:flex;align-items:center;gap:7px;font-weight:500}
-.ask-now::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+/* its line runs on below the close button */
+.ask-now{display:flex;gap:7px;margin-right:calc(16px - var(--ask-side));font-weight:500}
+.ask-now::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
 .ask-now.on::before{background:currentColor}
 .ask-hex .ask-now.on{color:var(--gold)}
 .ask-close,.ask-send{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:background-color .16s var(--ease),transform .12s var(--ease)}

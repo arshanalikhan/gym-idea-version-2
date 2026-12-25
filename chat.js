@@ -372,7 +372,7 @@ const ICON={
  where:'M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',contact:'M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z'};
 /* the first buttons, and what they already tell */
 const TILE={
- prices:['Prices',()=>`From ${rupees(PLANS[names[0]].cost[0])} a month${offerOn?`,\nup to ${best}% off`:''}`],hours:['Opening hours',()=>HOURS.map(span).join(',\n')],
+ prices:['Prices',()=>`From ${rupees(PLANS[names[0]].cost[0])} a month${offerOn?`,\nup to ${best}% off`:''}`],hours:['Timings',()=>HOURS.map(span).join(',\n')],
  plan:['Find my plan',()=>'Three quick questions'],visit:['Book a visit',()=>'Pick a day and a time'],
  where:['Where it is',()=>'Pilibhit City Center'],contact:['Talk to us',()=>'Call or WhatsApp']};
 /* the lion's medal. Version 1: the end of its dumbbell. Version 2: a small weight plate that turns like the one on the wall.
@@ -444,7 +444,7 @@ const CARD={
  photo:({src,alt,cap,tall})=>{const f=el('figure','ask-card ask-photo'+(tall?' ask-tall':'')),i=el('img');i.src='assets/'+src;i.alt=alt;f.append(i,el('figcaption','',cap));return f},
  results:({n=2})=>{
   const c=el('div','ask-card ask-results');
-  [['member-1','107 kg','95 kg','5 months'],['member-2','64 kg','53 kg','11 kg lighter']].slice(0,n).forEach(([f,a,b])=>[['before',a],['after',b]].forEach(([w,kg])=>{const g=el('figure'),i=el('img');i.src=`assets/${f}-${w}.webp`;i.alt=`Member ${w} training, face blurred`;const k=el('figcaption');k.append(el('span','',w[0].toUpperCase()+w.slice(1)),kg);g.append(i,k);c.append(g)}));
+  [['member-1','107 kg','95 kg'],['member-2','64 kg','53 kg']].slice(0,n).forEach(([f,a,b])=>[['before',a],['after',b]].forEach(([w,kg])=>{const g=el('figure'),i=el('img'),src=`assets/${f}-${w}.webp`,own=document.querySelector(`img[src="${src}"]`);i.src=src;i.alt=own?own.alt:`Member ${w} training`;const k=el('figcaption');k.append(el('span','',w[0].toUpperCase()+w.slice(1)),kg);g.append(i,k);c.append(g)}));
   return c;
  },
  match:({p,l,time,n})=>{
@@ -505,7 +505,9 @@ const tip=el('button','ask-tip','Questions about the gym? Ask me');tip.type='but
 /* while the chat fills a phone, the page behind it stays put and its 3D scene rests */
 const uncover=()=>{root.classList.remove('ask-full');dispatchEvent(new Event('ask-closed'))};
 const open=()=>{
- const s=status(),m=istNow()[1],cover=host.querySelector('.ask-cover');now.textContent=s[1];now.classList.toggle('on',s[0]);
+ const s=status(),m=istNow()[1],cover=host.querySelector('.ask-cover');
+ /* "Closed now, opens on Monday at 6 AM" is too long for the top of the chat: "Closed until Monday, 6 AM" */
+ now.textContent=s[1].replace('now, opens','until').replace(/until (at|on) /,'until ').replace(' at ',', ');now.classList.toggle('on',s[0]);
  if(!cover.firstChild){const i=el('img');i.src='assets/gym-outside.webp';i.alt='';cover.append(i)}
  tip.remove();opener.hidden=true;
  if(phone.matches){box.showModal();root.classList.add('ask-full')}else box.show();
