@@ -42,6 +42,8 @@
  --gold:#d9b24a;--gold2:#e6c264;
  --ink:#14110a;--ink2:#46370f;--inkhair:rgba(20,17,10,.22);
  --ease:cubic-bezier(.22,1,.36,1);
+ /* the chat: its text, quiet text, text on gold, and plates that load while it writes */
+ --ask-text:var(--text);--ask-soft:var(--text2);--ask-dark:var(--ink);--ask-size:17px;--ask-plate-w:14px;--ask-plate-h:14px;--ask-plate-r:50%;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -355,6 +357,11 @@ footer a:hover{color:var(--text)}
 
 .mbar{display:none}
 
+/* room for the chat button */
+@media(max-width:1480px){
+ .has-ask .hint{right:160px}
+ .has-ask footer{padding-bottom:104px}
+}
 @media(min-width:1001px) and (max-width:1160px){
  .links{gap:18px}
  .links a:last-child{display:none}
@@ -447,6 +454,8 @@ footer a:hover{color:var(--text)}
  footer .wrap{flex-wrap:wrap}
  footer p{flex:1 1 calc(100% - 100px)}
  .mbar{display:flex;position:fixed;left:20px;right:20px;bottom:16px;z-index:40;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.6);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+ .has-ask .mbar{right:142px}
+ .has-ask .hint{right:auto;left:20px;bottom:16px}
  .mbar.away{transform:translateY(12px);opacity:0;pointer-events:none;visibility:hidden}
 }
 @media(max-width:360px){
@@ -1013,6 +1022,9 @@ $('#book').addEventListener('submit',e=>{
  m.querySelector('a').href=url;
 });
 
+/* the chat (chat.js) answers from the same facts as this page */
+window.GYM={PLANS,LENGTHS,COACH,COACHING,OFFER,HOURS,WHATSAPP,offerOn,rupees,quote,istNow,clock,span,status,setPlan};
+
 /* hero: a weight plate turning slowly on a peg in a gold wall. It stops drawing when it is off screen.
    If a device can't draw it, or stops being able to, a picture of it takes its place */
 const show3d=()=>{
@@ -1139,5 +1151,6 @@ const show3d=()=>{
 try{show3d()}catch(e){console.warn('3D scene not shown:',e);$('#home').classList.add('still')}
 }
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>

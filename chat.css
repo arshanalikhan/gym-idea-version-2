@@ -1,0 +1,58 @@
+/* The Alpha Fitness chat. Both websites use this same file.
+   Each page sets the colours and the shape of the waiting plates in its own :root, as --ask-... */
+.ask-open{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;justify-content:center;gap:8px;width:112px;height:48px;padding:0;border:0;border-radius:8px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--gold),0 8px 24px rgba(0,0,0,.5);color:var(--ask-text);font:inherit;font-weight:500;font-size:16px;line-height:24px;cursor:pointer;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.ask-open:hover{background:var(--raised2)}
+.ask-open:active,.ask-send:active,.ask-chips button:active{transform:scale(.98)}
+.ask-open[hidden]{display:none}
+.ask-open svg{width:22px;height:22px;color:var(--gold)}
+.ask-tip{position:fixed;right:24px;bottom:84px;z-index:45;max-width:240px;padding:12px 16px;border:0;border-radius:12px 12px 4px 12px;background:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5);color:var(--ask-dark);font:inherit;font-weight:500;font-size:15px;line-height:22px;text-align:left;cursor:pointer;animation:ask-in .3s var(--ease)}
+
+.ask-box{position:fixed;inset:auto 24px 24px auto;z-index:55;width:392px;height:620px;max-width:none;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);margin:0;padding:0;border:1px solid var(--hair);border-radius:16px;background:var(--mat);box-shadow:0 24px 64px rgba(0,0,0,.6);color:var(--ask-text);overflow:hidden}
+.ask-box[open]{display:flex;flex-direction:column;animation:ask-in .3s var(--ease)}
+.ask-box:focus,.ask-box:focus-visible{outline:none}
+.ask-box::backdrop{background:var(--mat)}
+.ask-top{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 20px;border-bottom:1px solid var(--hair)}
+.ask-top img{width:auto;height:40px}
+.ask-top p{margin-right:auto;font-weight:500;font-size:18px;line-height:24px}
+.ask-top span{display:block;font-weight:400;font-size:14px;line-height:20px;color:var(--ask-soft)}
+.ask-close,.ask-send{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.ask-close:hover{background:var(--raised)}
+.ask-close svg,.ask-send svg{width:20px;height:20px}
+
+.ask-log{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:12px;min-height:0;padding:20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--raised2) transparent}
+.ask-log:focus-visible{outline-offset:-3px}
+.ask-it,.ask-you{max-width:88%;padding:10px 14px;border-radius:12px 12px 12px 4px;background:var(--raised);font-size:var(--ask-size);line-height:24px;white-space:pre-line;overflow-wrap:anywhere;animation:ask-in .3s var(--ease)}
+.ask-you{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--gold);color:var(--ask-dark)}
+.ask-links{display:flex;flex-wrap:wrap;gap:4px 20px;padding-left:14px}
+.ask-links a{padding:8px 0;color:var(--gold);font-size:16px;line-height:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ask-links a:hover{text-decoration-thickness:2px}
+.ask-links .ask-main{padding:12px 20px;border-radius:8px;background:var(--gold);color:var(--ask-dark);font-weight:500;text-decoration:none}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.ask-chips button{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:none;box-shadow:inset 0 0 0 1px rgba(217,178,74,.5);color:var(--ask-text);font:inherit;font-size:15px;line-height:22px;text-align:left;cursor:pointer;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.ask-chips button:hover{background:var(--raised)}
+
+/* while it writes, three plates go on the bar */
+.ask-wait{position:relative;display:flex;align-items:center;gap:4px;height:44px;padding:0 16px}
+.ask-wait::before{content:"";position:absolute;left:0;width:64px;height:3px;border-radius:2px;background:var(--raised2)}
+.ask-wait i{position:relative;width:var(--ask-plate-w);height:var(--ask-plate-h);border-radius:var(--ask-plate-r);background:var(--gold);animation:ask-load 1.2s var(--ease) infinite both}
+.ask-wait i:nth-child(2){animation-delay:.16s}.ask-wait i:nth-child(3){animation-delay:.32s}
+
+.ask-form{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--hair)}
+.ask-box .ask-form textarea{flex:1;width:auto;min-width:0;height:48px;min-height:48px;max-height:120px;resize:none}
+.ask-box textarea::placeholder{color:var(--ask-soft);opacity:1}
+.ask-send{background:var(--gold);color:var(--ask-dark)}
+.ask-send:hover{background:var(--gold2)}
+.ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@keyframes ask-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes ask-load{0%{opacity:0;transform:translateX(14px)}30%,75%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(max-width:760px){
+ .ask-open{right:20px;bottom:16px}
+ .ask-tip{right:20px;bottom:76px}
+ .ask-box{inset:0;width:100%;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+ .ask-it{max-width:94%}
+ .ask-you{max-width:84%}
+}
+@media(prefers-reduced-motion:reduce){
+ .ask-tip,.ask-box[open],.ask-it,.ask-you,.ask-wait i{animation:none}
+}
